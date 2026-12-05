@@ -20,8 +20,8 @@
 
         <RootNamespace>TargetRangeRing</RootNamespace>
         <AssemblyName>TargetRangeRing</AssemblyName>
-        <Version>0.6.3.0</Version>
-        <AssemblyVersion>0.6.3.0</AssemblyVersion>
+        <Version>0.6.4.0</Version>
+        <AssemblyVersion>0.6.4.0</AssemblyVersion>
     </PropertyGroup>
 
     <ItemGroup>

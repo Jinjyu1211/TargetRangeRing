@@ -25,25 +25,12 @@ internal sealed class TargetRingDrawer : IDisposable
     // 使自定义圈设置值直接对应游戏内实际距离(yalm)。
     private const float CustomDistanceCalibration = 23f / 22f;
 
-    private static readonly HashSet<uint> AllowedJobs = new()
-    {
-        19,  // PLD
-        21,  // WAR
-        32,  // DRK
-        37,  // GNB
-        20,  // MNK
-        22,  // DRG
-        30,  // NIN
-        34,  // SAM
-        39,  // RPR
-        41,  // VPR
-    };
-
     private readonly Config _config;
     private readonly CachedRing _autoRing = new(AutoAttackRingId);
     private readonly CachedRing _maxRing = new(MaxAttackRingId);
     private readonly CachedRing _customRing = new(CustomRingId);
     private readonly CachedRing _playerRing = new(PlayerRingId, filled: true);
+    private readonly List<AdditionalRing> _additionalRings = new();
     private long _nextVfxInitAttempt;
 
     public TargetRingDrawer(Config config)
@@ -61,6 +48,7 @@ internal sealed class TargetRingDrawer : IDisposable
         _maxRing.Invalidate();
         _customRing.Invalidate();
         _playerRing.Invalidate();
+        foreach (var ring in _additionalRings) { ring.Drawing.Invalidate(); ring.Area.Invalidate(); }
     }
 
     private bool _disposed;
@@ -102,6 +90,7 @@ internal sealed class TargetRingDrawer : IDisposable
         var classJobRowId = Svc.PlayerState.ClassJob.RowId;
         if (classJobRowId != _lastJobId)
         {
+            RemoveTargetRings();
             _lastJobId = classJobRowId;
             _loggedJobCheck = false;
         }
@@ -109,10 +98,12 @@ internal sealed class TargetRingDrawer : IDisposable
         if (!_loggedJobCheck)
         {
             _loggedJobCheck = true;
-            Svc.Log.Info($"[TargetRangeRing] JobId={classJobRowId}, Allowed={AllowedJobs.Contains(classJobRowId)}, IsLoaded={Svc.PlayerState.IsLoaded}");
+            Svc.Log.Info($"[TargetRangeRing] JobId={classJobRowId}, Allowed={JobCatalog.IsDefault(classJobRowId)}, IsLoaded={Svc.PlayerState.IsLoaded}");
         }
 
-        if (classJobRowId == 0 || !AllowedJobs.Contains(classJobRowId))
+        bool isDefaultJob = JobCatalog.IsDefault(classJobRowId);
+        _config.AdditionalJobs.TryGetValue(classJobRowId, out var jobSettings);
+        if (classJobRowId == 0 || (!isDefaultJob && (!JobCatalog.CanAdd(classJobRowId) || jobSettings == null)))
         {
             RemoveTargetRings();
             _lastTargetId = 0;
@@ -122,8 +113,14 @@ internal sealed class TargetRingDrawer : IDisposable
         var target = Svc.Targets.Target;
         if (target == null || !target.IsValid() || target is not IBattleChara bc || target is IPlayerCharacter)
         {
-            RemoveTargetRings();
+            if (_lastTargetId != 0) RemoveTargetRings();
             _lastTargetId = 0;
+            // Self-centered circular effects (e.g. Standard Finish) need no target.
+            if (!isDefaultJob && jobSettings != null && Svc.Objects.LocalPlayer is { } localPlayer)
+            {
+                try { UpdateAdditionalRings(classJobRowId, jobSettings, localPlayer.Position, 0f, config, hasTarget: false); }
+                catch (Exception ex) { Svc.Log.Error(ex, "[TargetRangeRing] 自身范围绘制失败"); }
+            }
             return;
         }
 
@@ -154,6 +151,11 @@ internal sealed class TargetRingDrawer : IDisposable
                 ? hitboxRadius + playerHitRadius + (config.CustomRingDistance * CustomDistanceCalibration)
                 : null;
             var center = target.Position;
+            if (!isDefaultJob)
+            {
+                UpdateAdditionalRings(classJobRowId, jobSettings!, center, hitboxRadius + playerHitRadius, config);
+                return;
+            }
 
             if (config.Backend == RenderBackend.VFX)
             {
@@ -173,6 +175,89 @@ internal sealed class TargetRingDrawer : IDisposable
         catch (Exception ex)
         {
             Svc.Log.Error(ex, "[TargetRangeRing] 绘制失败");
+        }
+    }
+
+    private void UpdateAdditionalRings(uint jobId, JobRingSettings settings, Vector3 center, float baseRadius, Config config, bool hasTarget = true)
+    {
+        // Reconcile only changed definitions; keep drawing/VFX instances across frames.
+        for (int i = _additionalRings.Count - 1; i >= 0; i--)
+        {
+            var state = _additionalRings[i];
+            if (settings.Rings.Contains(state.Settings) && state.Settings.Enabled) continue;
+            state.Dispose();
+            _additionalRings.RemoveAt(i);
+        }
+        foreach (var definition in settings.Rings)
+        {
+            AdditionalRing? state = null;
+            foreach (var candidate in _additionalRings)
+                if (ReferenceEquals(candidate.Settings, definition)) { state = candidate; break; }
+            if (!hasTarget && !(definition.Shape == ShapeKind.CircleArea && definition.Origin == ShapeOrigin.Player))
+            {
+                state?.Dispose();
+                continue;
+            }
+            if (!definition.Enabled) { state?.Dispose(); continue; }
+            if (state == null)
+            {
+                state = new AdditionalRing(definition, $"TargetRangeRing_Job{jobId}_{definition.Id}");
+                _additionalRings.Add(state);
+            }
+            bool desired = RingVisibility.MeetsBuffConditions(jobId, definition, Svc.Objects.LocalPlayer);
+            if (!state.Timing.Update(desired, definition.ShowDelayMs, definition.HideDelayMs, Environment.TickCount64))
+            {
+                state.Dispose();
+                continue;
+            }
+            if (!float.IsFinite(definition.Distance) || definition.Distance < 0f || definition.Distance > 50f)
+            {
+                state.Dispose();
+                continue;
+            }
+            if (definition.Shape != ShapeKind.RangeCircle)
+            {
+                state.Vfx?.Dispose(); state.Vfx = null; state.Path = null;
+                state.Drawing.Remove();
+                var player = Svc.Objects.LocalPlayer;
+                if (player == null) { state.Area.Remove(); continue; }
+                state.Area.Update(SkillShapeGeometry.Describe(definition, player.Position, center, hasTarget ? Svc.Targets.Target!.Rotation : 0f),
+                    definition.Color, config.Thickness,
+                    config.Backend == RenderBackend.DirectX ? RendererType.DirectX : RendererType.ImGui);
+                continue;
+            }
+            state.Area.Remove();
+            float radius = baseRadius + definition.Distance * CustomDistanceCalibration;
+            if (config.Backend == RenderBackend.VFX)
+            {
+                EnsureVfxReady();
+                if (_vfx is not { IsReady: true }) continue;
+                state.Vfx = EnsureRing(state.Vfx, ref state.Path, radius, config.VfxThickness, definition.Color, center);
+                if (state.Vfx != null) _vfx.SetMatrix(state.Vfx, center, radius);
+            }
+            else
+            {
+                state.Drawing.Update(center, radius, definition.Color, config.Thickness,
+                    config.Backend == RenderBackend.DirectX ? RendererType.DirectX : RendererType.ImGui);
+            }
+        }
+    }
+
+    private sealed class AdditionalRing(CustomRingSettings settings, string id) : IDisposable
+    {
+        public VisibilityTiming Timing { get; } = new();
+        public CustomRingSettings Settings { get; } = settings;
+        public CachedRing Drawing { get; } = new(id);
+        public CachedOverlay Area { get; } = new(id + "_Area");
+        public VfxHandle? Vfx;
+        public string? Path;
+        public void Dispose()
+        {
+            Drawing.Remove();
+            Area.Remove();
+            Vfx?.Dispose();
+            Vfx = null;
+            Path = null;
         }
     }
 
@@ -254,6 +339,8 @@ internal sealed class TargetRingDrawer : IDisposable
 
     private void RemoveTargetRings()
     {
+        foreach (var ring in _additionalRings) ring.Dispose();
+        _additionalRings.Clear();
         try
         {
             _autoRing.Remove();

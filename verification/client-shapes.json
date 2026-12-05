@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-04",
+  "source": "DalamudMCP ChineseSimplified client_excel",
+  "rows": [
+    {
+      "status": "ok",
+      "sheetName": "Action",
+      "language": "ChineseSimplified",
+      "rowID": 25784,
+      "fields": {
+        "CanTargetSelf": false,
+        "CastType": 4,
+        "EffectRange": 25,
+        "Name": "爆破箭",
+        "Omen": {
+          "rowID": 0
+        },
+        "Range": 25,
+        "TargetArea": false,
+        "XAxisModifier": 4
+      },
+      "totalFields": 8
+    },
+    {
+      "status": "ok",
+      "sheetName": "Action",
+      "language": "ChineseSimplified",
+      "rowID": 25792,
+      "fields": {
+        "CanTargetSelf": false,
+        "CastType": 4,
+        "EffectRange": 25,
+        "Name": "流星舞",
+        "Omen": {
+          "rowID": 0
+        },
+        "Range": 25,
+        "TargetArea": false,
+        "XAxisModifier": 4
+      },
+      "totalFields": 8
+    },
+    {
+      "status": "ok",
+      "sheetName": "Action",
+      "language": "ChineseSimplified",
+      "rowID": 34688,
+      "fields": {
+        "CanTargetSelf": false,
+        "CastType": 4,
+        "EffectRange": 25,
+        "Name": "彩虹点滴",
+        "Omen": {
+          "rowID": 0
+        },
+        "Range": 25,
+        "TargetArea": false,
+        "XAxisModifier": 4
+      },
+      "totalFields": 8
+    },
+    {
+      "status": "ok",
+      "sheetName": "Action",
+      "language": "ChineseSimplified",
+      "rowID": 16499,
+      "fields": {
+        "CanTargetSelf": false,
+        "CastType": 3,
+        "EffectRange": 12,
+        "Name": "毒菌冲击",
+        "Omen": {
+          "rowID": 0
+        },
+        "Range": 12,
+        "TargetArea": false,
+        "XAxisModifier": 0
+      },
+      "totalFields": 8
+    },
+    {
+      "status": "ok",
+      "sheetName": "Action",
+      "language": "ChineseSimplified",
+      "rowID": 37009,
+      "fields": {
+        "CanTargetSelf": false,
+        "CastType": 2,
+        "EffectRange": 5,
+        "Name": "闪飒",
+        "Omen": {
+          "rowID": 0
+        },
+        "Range": 25,
+        "TargetArea": false,
+        "XAxisModifier": 0
+      },
+      "totalFields": 8
+    }
+  ]
+}

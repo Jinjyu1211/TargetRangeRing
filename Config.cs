@@ -12,7 +12,7 @@ public enum RenderBackend
 
 public sealed class Config : IPluginConfiguration
 {
-    public int Version { get; set; } = 12;
+    public int Version { get; set; } = 19;
 
     public bool Enabled { get; set; } = true;
     public float Thickness { get; set; } = 1f;
@@ -26,6 +26,8 @@ public sealed class Config : IPluginConfiguration
     public float CustomRingDistance { get; set; } = 8f;
     public Vector4 CustomRingColor { get; set; } = new(0.9f, 0.4f, 0.4f, 0.8f);
 
+    public Dictionary<uint, JobRingSettings> AdditionalJobs { get; set; } = new();
+
     public bool PlayerRingEnabled { get; set; } = true;
     public float PlayerRingSize { get; set; } = 0.5f;
     public Vector4 PlayerRingColor { get; set; } = new(0.2f, 0.6f, 1f, 0.9f);
@@ -34,3 +36,36 @@ public sealed class Config : IPluginConfiguration
     public bool ShowInInstance { get; set; }
     public bool ForceDisplay { get; set; }
 }
+
+public sealed class JobRingSettings
+{
+    public List<CustomRingSettings> Rings { get; set; } = new() { new() };
+}
+
+public sealed class CustomRingSettings
+{
+    // Migration marker only: old generated presets are removed when loading.
+    public string? PresetId { get; set; }
+    public string Id { get; set; } = Guid.NewGuid().ToString("N");
+    public bool Enabled { get; set; } = true;
+    // Empty conditions intentionally hide the circle, including migrated circles.
+    public List<uint> RequiredBuffIds { get; set; } = new();
+    public string Name { get; set; } = "";
+    public VisibilityMode Visibility { get; set; }
+    public int ShowDelayMs { get; set; }
+    public int HideDelayMs { get; set; }
+    public bool RequireAllBuffs { get; set; }
+    public ShapeKind Shape { get; set; }
+    public ShapeOrigin Origin { get; set; } = ShapeOrigin.Player;
+    public float AngleDegrees { get; set; } // Fan angles must be explicitly supplied.
+    public float Width { get; set; } = 4f;
+    public uint ActionId { get; set; }
+    public string ActionName { get; set; } = "";
+    public float Distance { get; set; } = 25f;
+    public Vector4 Color { get; set; } = new(0.9f, 0.4f, 0.4f, 0.8f);
+}
+
+public enum ShapeKind { RangeCircle, CircleArea, Fan, Line }
+public enum ShapeOrigin { Player, Target }
+
+public enum VisibilityMode { WhenMatched, WhenNotMatched, Always }

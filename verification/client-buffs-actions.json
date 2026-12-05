@@ -1,0 +1,1762 @@
+{
+  "verifiedAt": "2026-12-04",
+  "source": "DalamudMCP client_excel",
+  "language": "ChineseSimplified",
+  "processId": 11096,
+  "rows": [
+    {
+      "rowId": 125,
+      "name": "猛者强击",
+      "description": "攻击造成的伤害提高",
+      "icon": 210354
+    },
+    {
+      "rowId": 128,
+      "name": "纷乱箭",
+      "description": "可以发动或\r\n发动时造成3次伤害，发动时威力提升",
+      "icon": 210356
+    },
+    {
+      "rowId": 135,
+      "name": "贤者的叙事谣",
+      "description": "对一定范围内的队友附加魔力持续恢复效果，自身攻击所造成的伤害降低，并且会持续消耗魔力",
+      "icon": 212603
+    },
+    {
+      "rowId": 137,
+      "name": "军神的赞美歌",
+      "description": "对一定范围内的队友附加技力持续恢复效果，自身攻击所造成的伤害降低，并且会持续消耗魔力",
+      "icon": 212605
+    },
+    {
+      "rowId": 141,
+      "name": "战斗之声",
+      "description": "直击发动率提高",
+      "icon": 212601
+    },
+    {
+      "rowId": 150,
+      "name": "医济",
+      "description": "体力会随时间逐渐恢复",
+      "icon": 210413
+    },
+    {
+      "rowId": 157,
+      "name": "神速咏唱",
+      "description": "自动攻击间隔时间缩短，魔法的咏唱时间和复唱时间缩短",
+      "icon": 212627
+    },
+    {
+      "rowId": 158,
+      "name": "再生",
+      "description": "体力会随时间逐渐恢复",
+      "icon": 212626
+    },
+    {
+      "rowId": 160,
+      "name": "沉稳咏唱",
+      "description": "下次魔法咏唱不会被攻击打断",
+      "icon": 210452
+    },
+    {
+      "rowId": 165,
+      "name": "火苗",
+      "description": "下次咏唱爆炎时不需要咏唱时间也不会消耗魔力",
+      "icon": 210460
+    },
+    {
+      "rowId": 167,
+      "name": "即刻咏唱",
+      "description": "下次咏唱魔法不需要咏唱时间",
+      "icon": 210454
+    },
+    {
+      "rowId": 173,
+      "name": "星极火",
+      "description": "灵魂中寄托了星极性\r\n火属性魔法威力提高，同时消耗的魔力也提高\r\n冰属性魔法威力降低，同时消耗的魔力也降低\r\n魔力不会自然恢复",
+      "icon": 210463
+    },
+    {
+      "rowId": 174,
+      "name": "星极火II",
+      "description": "灵魂中寄托了星极性\r\n火属性魔法威力提高，同时消耗的魔力也提高\r\n冰属性魔法威力降低，同时消耗的魔力也降低\r\n魔力不会自然恢复",
+      "icon": 210464
+    },
+    {
+      "rowId": 175,
+      "name": "星极火III",
+      "description": "灵魂中寄托了星极性\r\n火属性魔法威力提高，同时消耗的魔力也提高\r\n冰属性魔法威力降低，同时消耗的魔力也降低\r\n冰属性魔法咏唱时间减半\r\n魔力不会自然恢复",
+      "icon": 210465
+    },
+    {
+      "rowId": 176,
+      "name": "灵极冰",
+      "description": "灵魂中寄托了灵极性\r\n火属性魔法威力降低，同时消耗的魔力也降低\r\n魔力自然恢复速度增加",
+      "icon": 210466
+    },
+    {
+      "rowId": 177,
+      "name": "灵极冰II",
+      "description": "灵魂中寄托了灵极性\r\n火属性魔法威力降低，同时消耗的魔力也降低\r\n魔力自然恢复速度增加",
+      "icon": 210467
+    },
+    {
+      "rowId": 178,
+      "name": "灵极冰III",
+      "description": "灵魂中寄托了灵极性\r\n火属性魔法威力降低，同时消耗的魔力也降低\r\n火属性魔法咏唱时间减半\r\n魔力自然恢复速度增加",
+      "icon": 210468
+    },
+    {
+      "rowId": 297,
+      "name": "鼓舞",
+      "description": "抵消一定伤害",
+      "icon": 212801
+    },
+    {
+      "rowId": 299,
+      "name": "野战治疗阵",
+      "description": "减轻所受到的伤害",
+      "icon": 212803
+    },
+    {
+      "rowId": 737,
+      "name": "黑魔纹",
+      "description": "在地上产生黑魔纹",
+      "icon": 212653
+    },
+    {
+      "rowId": 738,
+      "name": "魔纹环",
+      "description": "受到黑魔纹的效果影响，自动攻击间隔缩短，魔法的咏唱及复唱时间缩短",
+      "icon": 212654
+    },
+    {
+      "rowId": 791,
+      "name": "转化",
+      "description": "发动治疗魔法的治疗量提高",
+      "icon": 212805
+    },
+    {
+      "rowId": 792,
+      "name": "应急战术",
+      "description": "下次咏唱附有鼓舞效果及激励效果的治疗魔法时，将其中的防护罩效果转化为治疗效果",
+      "icon": 212806
+    },
+    {
+      "rowId": 835,
+      "name": "吉星相位",
+      "description": "体力会随时间逐渐恢复",
+      "icon": 213215
+    },
+    {
+      "rowId": 836,
+      "name": "阳星相位",
+      "description": "体力会随时间逐渐恢复",
+      "icon": 213216
+    },
+    {
+      "rowId": 841,
+      "name": "光速",
+      "description": "魔法的咏唱时间缩短",
+      "icon": 213220
+    },
+    {
+      "rowId": 845,
+      "name": "星位合图",
+      "description": "对队员发动单体治疗魔法时，额外恢复特定队员的体力",
+      "icon": 213223
+    },
+    {
+      "rowId": 846,
+      "name": "星位合图",
+      "description": "附加此效果的占星术士对某一队员发动单体治疗魔法时，身附此效果的队员会恢复额外的体力",
+      "icon": 213224
+    },
+    {
+      "rowId": 851,
+      "name": "整备",
+      "description": "下次发动的战技必定打出暴击和直击\r\n受暴击或直击发动率提高效果影响时，攻击造成的伤害提高",
+      "icon": 213001
+    },
+    {
+      "rowId": 913,
+      "name": "太阳神之衡（抽卡）",
+      "description": "抽取了奥秘卡“太阳神之衡”",
+      "icon": 213229
+    },
+    {
+      "rowId": 914,
+      "name": "世界树之干（抽卡）",
+      "description": "抽取了奥秘卡“世界树之干”",
+      "icon": 213230
+    },
+    {
+      "rowId": 915,
+      "name": "放浪神之箭（抽卡）",
+      "description": "抽取了奥秘卡“放浪神之箭”",
+      "icon": 213231
+    },
+    {
+      "rowId": 916,
+      "name": "战争神之枪（抽卡）",
+      "description": "抽取了奥秘卡“战争神之枪”",
+      "icon": 213232
+    },
+    {
+      "rowId": 917,
+      "name": "河流神之瓶（抽卡）",
+      "description": "抽取了奥秘卡“河流神之瓶”",
+      "icon": 213233
+    },
+    {
+      "rowId": 918,
+      "name": "建筑神之塔（抽卡）",
+      "description": "抽取了奥秘卡“建筑神之塔”",
+      "icon": 213234
+    },
+    {
+      "rowId": 1199,
+      "name": "速行",
+      "description": "移动速度提高，进入战斗状态后效果消失",
+      "icon": 213908
+    },
+    {
+      "rowId": 1202,
+      "name": "大地神的抒情恋歌",
+      "description": "自身所受的治疗效果提高",
+      "icon": 212618
+    },
+    {
+      "rowId": 1204,
+      "name": "醒梦",
+      "description": "魔力持续恢复",
+      "icon": 213909
+    },
+    {
+      "rowId": 1205,
+      "name": "火焰喷射器",
+      "description": "对前方扇形范围内的敌人持续造成伤害",
+      "icon": 213017
+    },
+    {
+      "rowId": 1211,
+      "name": "三连咏唱",
+      "description": "咏唱魔法不需要咏唱时间",
+      "icon": 219621
+    },
+    {
+      "rowId": 1217,
+      "name": "无中生有",
+      "description": "下一次发动技能时不会消耗魔力",
+      "icon": 212631
+    },
+    {
+      "rowId": 1218,
+      "name": "神祝祷",
+      "description": "抵消一定伤害",
+      "icon": 212632
+    },
+    {
+      "rowId": 1220,
+      "name": "深谋远虑之策",
+      "description": "体力降低到一定比例或持续时间结束时自动发动恢复效果",
+      "icon": 212808
+    },
+    {
+      "rowId": 1224,
+      "name": "地星主宰",
+      "description": "发动了地星",
+      "icon": 213241
+    },
+    {
+      "rowId": 1234,
+      "name": "赤火炎预备",
+      "description": "可以发动赤火炎",
+      "icon": 213402
+    },
+    {
+      "rowId": 1235,
+      "name": "赤飞石预备",
+      "description": "可以发动赤飞石",
+      "icon": 213403
+    },
+    {
+      "rowId": 1238,
+      "name": "促进",
+      "description": "下次发动、不需要咏唱时间同时的威力提高，发动必定为自身附加赤火炎预备或赤飞石预备状态",
+      "icon": 213405
+    },
+    {
+      "rowId": 1239,
+      "name": "鼓励",
+      "description": "魔法攻击所造成的伤害提高",
+      "icon": 213409
+    },
+    {
+      "rowId": 1248,
+      "name": "巨星主宰",
+      "description": "发动了地星",
+      "icon": 213242
+    },
+    {
+      "rowId": 1249,
+      "name": "连续咏唱",
+      "description": "下次咏唱魔法不需要咏唱时间",
+      "icon": 213406
+    },
+    {
+      "rowId": 1297,
+      "name": "鼓励",
+      "description": "攻击所造成的伤害提高",
+      "icon": 213410
+    },
+    {
+      "rowId": 1716,
+      "name": "蓄力",
+      "description": "下次发动魔法攻击的威力提高",
+      "icon": 213503
+    },
+    {
+      "rowId": 1718,
+      "name": "狂战士化",
+      "description": "造成的伤害和移动速度提高，效果结束时将被附加狂战士化的副作用",
+      "icon": 213505
+    },
+    {
+      "rowId": 1814,
+      "name": "逆瀑泻预备",
+      "description": "可以发动逆瀑泻",
+      "icon": 213701
+    },
+    {
+      "rowId": 1815,
+      "name": "坠喷泉预备",
+      "description": "可以发动坠喷泉",
+      "icon": 213702
+    },
+    {
+      "rowId": 1816,
+      "name": "升风车预备",
+      "description": "可以发动升风车",
+      "icon": 213703
+    },
+    {
+      "rowId": 1817,
+      "name": "落血雨预备",
+      "description": "可以发动落血雨",
+      "icon": 213704
+    },
+    {
+      "rowId": 1818,
+      "name": "标准舞步",
+      "description": "进入了跳舞模式。无法发动舞步技能和标准舞步结束、职能技能、冲刺、极限技以外的技能",
+      "icon": 213705
+    },
+    {
+      "rowId": 1819,
+      "name": "技巧舞步",
+      "description": "进入了跳舞模式。无法发动舞步技能和技巧舞步结束、前冲步、治疗之华尔兹、防守之桑巴、职能技能、冲刺、极限技以外的技能",
+      "icon": 213706
+    },
+    {
+      "rowId": 1820,
+      "name": "扇舞·急预备",
+      "description": "可以发动扇舞·急",
+      "icon": 213707
+    },
+    {
+      "rowId": 1821,
+      "name": "标准舞步结束",
+      "description": "攻击所造成的伤害提高",
+      "icon": 213708
+    },
+    {
+      "rowId": 1822,
+      "name": "技巧舞步结束",
+      "description": "攻击所造成的伤害提高",
+      "icon": 213709
+    },
+    {
+      "rowId": 1823,
+      "name": "闭式舞姿",
+      "description": "使用部分技能时，对指定队员发动追加效果",
+      "icon": 213712
+    },
+    {
+      "rowId": 1824,
+      "name": "舞伴",
+      "description": "附加此效果的舞者发动了特定技能时，会对自身发动追加效果",
+      "icon": 213713
+    },
+    {
+      "rowId": 1825,
+      "name": "进攻之探戈",
+      "description": "暴击发动率和直击发动率提高",
+      "icon": 213714
+    },
+    {
+      "rowId": 1826,
+      "name": "防守之桑巴",
+      "description": "减轻所受到的伤害",
+      "icon": 213715
+    },
+    {
+      "rowId": 1872,
+      "name": "节制",
+      "description": "治疗魔法的治疗量提高，且减少周围队员受到的伤害",
+      "icon": 212634
+    },
+    {
+      "rowId": 1878,
+      "name": "占卜",
+      "description": "攻击所造成的伤害提高",
+      "icon": 213245
+    },
+    {
+      "rowId": 1889,
+      "name": "天星交错",
+      "description": "抵消一定伤害",
+      "icon": 213250
+    },
+    {
+      "rowId": 1890,
+      "name": "天宫图",
+      "description": "可以受到天宫图带来的治疗效果",
+      "icon": 213251
+    },
+    {
+      "rowId": 1891,
+      "name": "阳星天宫图",
+      "description": "可以受到天宫图带来的治疗效果",
+      "icon": 213252
+    },
+    {
+      "rowId": 1892,
+      "name": "中间学派",
+      "description": "发动治疗魔法的治疗量提高",
+      "icon": 213253
+    },
+    {
+      "rowId": 1896,
+      "name": "秘策",
+      "description": "下一次发动的鼓舞激励之策、、不屈不挠之策、深谋远虑之策，无需消耗魔力或以太超流，并且必定暴击",
+      "icon": 212813
+    },
+    {
+      "rowId": 1917,
+      "name": "炽天的幕帘",
+      "description": "抵消一定伤害",
+      "icon": 212848
+    },
+    {
+      "rowId": 1918,
+      "name": "激励",
+      "description": "抵消一定伤害",
+      "icon": 212814
+    },
+    {
+      "rowId": 1921,
+      "name": "中间学派",
+      "description": "抵消一定伤害",
+      "icon": 213255
+    },
+    {
+      "rowId": 1934,
+      "name": "行吟",
+      "description": "减轻所受到的伤害",
+      "icon": 212615
+    },
+    {
+      "rowId": 1946,
+      "name": "野火",
+      "description": "对敌人附加了“野火”",
+      "icon": 213019
+    },
+    {
+      "rowId": 1951,
+      "name": "策动",
+      "description": "减轻所受到的伤害",
+      "icon": 213021
+    },
+    {
+      "rowId": 1971,
+      "name": "魔元化",
+      "description": "魔回刺、魔交击斩、魔连攻的射程得到了延长",
+      "icon": 213407
+    },
+    {
+      "rowId": 2021,
+      "name": "扇舞·急预备",
+      "description": "可以发动扇舞·急",
+      "icon": 213707
+    },
+    {
+      "rowId": 2054,
+      "name": "王冠之领主（抽卡）",
+      "description": "抽取了奥秘卡“王冠之领主”",
+      "icon": 213256
+    },
+    {
+      "rowId": 2055,
+      "name": "王冠之贵妇（抽卡）",
+      "description": "抽取了奥秘卡“王冠之贵妇”",
+      "icon": 213257
+    },
+    {
+      "rowId": 2118,
+      "name": "攻击准备",
+      "description": "下一个发动的魔法属于物理攻击时威力提升",
+      "icon": 213521
+    },
+    {
+      "rowId": 2124,
+      "name": "以太复制：防护",
+      "description": "复制了防护职业的以太",
+      "icon": 213527
+    },
+    {
+      "rowId": 2125,
+      "name": "以太复制：进攻",
+      "description": "复制了进攻职业的以太",
+      "icon": 213528
+    },
+    {
+      "rowId": 2216,
+      "name": "放浪神的小步舞曲",
+      "description": "暴击发动率提高",
+      "icon": 212610
+    },
+    {
+      "rowId": 2492,
+      "name": "哔哩哔哩",
+      "description": "下一个发动的魔法属于物理攻击时威力提升",
+      "icon": 213531
+    },
+    {
+      "rowId": 2498,
+      "name": "斗争本能",
+      "description": "自身攻击造成的伤害及自身发动的体力恢复效果提高并且移动速度上升，无视“强力守护”造成的伤害降低效果",
+      "icon": 213537
+    },
+    {
+      "rowId": 2502,
+      "name": "鬼宿脚",
+      "description": "正在踢出鬼宿脚",
+      "icon": 213541
+    },
+    {
+      "rowId": 2604,
+      "name": "心关",
+      "description": "攻击魔法命中时令指定的队员恢复体力",
+      "icon": 212951
+    },
+    {
+      "rowId": 2605,
+      "name": "关心",
+      "description": "附加此效果的贤者发动攻击魔法命中时，自身体力恢复",
+      "icon": 212952
+    },
+    {
+      "rowId": 2606,
+      "name": "均衡",
+      "description": "令自身的部分技能发生变化",
+      "icon": 212953
+    },
+    {
+      "rowId": 2607,
+      "name": "均衡诊断",
+      "description": "抵消一定伤害",
+      "icon": 212954
+    },
+    {
+      "rowId": 2609,
+      "name": "均衡预后",
+      "description": "抵消一定伤害",
+      "icon": 212954
+    },
+    {
+      "rowId": 2611,
+      "name": "活化",
+      "description": "下次发动治疗魔法时，治疗量提高",
+      "icon": 212957
+    },
+    {
+      "rowId": 2612,
+      "name": "输血",
+      "description": "抵消一定伤害",
+      "icon": 212958
+    },
+    {
+      "rowId": 2613,
+      "name": "泛输血",
+      "description": "抵消一定伤害",
+      "icon": 212959
+    },
+    {
+      "rowId": 2618,
+      "name": "坚角清汁",
+      "description": "减轻所受到的伤害",
+      "icon": 212964
+    },
+    {
+      "rowId": 2688,
+      "name": "过热",
+      "description": "",
+      "icon": 218385
+    },
+    {
+      "rowId": 2692,
+      "name": "爆破箭预备",
+      "description": "可以发动爆破箭",
+      "icon": 212621
+    },
+    {
+      "rowId": 2693,
+      "name": "对称投掷",
+      "description": "可以发动逆瀑泻或升风车",
+      "icon": 213718
+    },
+    {
+      "rowId": 2694,
+      "name": "非对称投掷",
+      "description": "可以发动坠喷泉或落血雨",
+      "icon": 213719
+    },
+    {
+      "rowId": 2698,
+      "name": "提拉纳预备",
+      "description": "可以发动提拉纳",
+      "icon": 213722
+    },
+    {
+      "rowId": 2699,
+      "name": "扇舞·终",
+      "description": "可以发动扇舞·终",
+      "icon": 213723
+    },
+    {
+      "rowId": 2700,
+      "name": "流星舞预备",
+      "description": "可以发动流星舞",
+      "icon": 213724
+    },
+    {
+      "rowId": 2701,
+      "name": "毁绝预备",
+      "description": "可以发动毁绝",
+      "icon": 212690
+    },
+    {
+      "rowId": 2703,
+      "name": "灼热之光",
+      "description": "攻击所造成的伤害提高",
+      "icon": 212699
+    },
+    {
+      "rowId": 2707,
+      "name": "抗死",
+      "description": "减轻所受到的魔法伤害，同时自身所受体力恢复效果提高",
+      "icon": 213408
+    },
+    {
+      "rowId": 2708,
+      "name": "水流幕",
+      "description": "减轻所受到的伤害",
+      "icon": 212638
+    },
+    {
+      "rowId": 2709,
+      "name": "礼仪之铃",
+      "description": "自身受到伤害或持续时间结束又或再次使用礼仪之铃时，发动恢复效果",
+      "icon": 218373
+    },
+    {
+      "rowId": 2713,
+      "name": "重抽预备",
+      "description": "可以发动重抽",
+      "icon": 213258
+    },
+    {
+      "rowId": 2718,
+      "name": "大宇宙",
+      "description": "持续时间结束或附加此效果的占星术士发动小宇宙时恢复自身体力，恢复效果量根据附加大宇宙效果后受到的伤害量而变化",
+      "icon": 213263
+    },
+    {
+      "rowId": 2722,
+      "name": "光明神的最终乐章",
+      "description": "光明神的最终乐章状态中",
+      "icon": 212622
+    },
+    {
+      "rowId": 2724,
+      "name": "深红旋风预备",
+      "description": "可以发动深红旋风",
+      "icon": 212696
+    },
+    {
+      "rowId": 2725,
+      "name": "螺旋气流预备",
+      "description": "可以发动螺旋气流",
+      "icon": 212697
+    },
+    {
+      "rowId": 2853,
+      "name": "山崩预备",
+      "description": "可以发动山崩",
+      "icon": 212698
+    },
+    {
+      "rowId": 3002,
+      "name": "影噬箭预备",
+      "description": "可以发动影噬箭",
+      "icon": 212623
+    },
+    {
+      "rowId": 3017,
+      "name": "对称投掷·百花争艳",
+      "description": "可以发动逆瀑泻或升风车",
+      "icon": 213725
+    },
+    {
+      "rowId": 3018,
+      "name": "非对称投掷·百花争艳",
+      "description": "可以发动坠喷泉或落血雨",
+      "icon": 213726
+    },
+    {
+      "rowId": 3365,
+      "name": "整体盾",
+      "description": "抵消一定伤害",
+      "icon": 212972
+    },
+    {
+      "rowId": 3640,
+      "name": "断罪飞翔",
+      "description": "可以连续发动断罪飞翔的状态。每次发动会积累档数，当积累到4档时将变为完美神的祝福",
+      "icon": 219454
+    },
+    {
+      "rowId": 3674,
+      "name": "减色混合",
+      "description": "调色魔法的性质发生变化",
+      "icon": 218673
+    },
+    {
+      "rowId": 3676,
+      "name": "以太色调II",
+      "description": "可以发动蓝色或品红色魔法",
+      "icon": 213802
+    },
+    {
+      "rowId": 3679,
+      "name": "彩虹点滴效果提高",
+      "description": "下次发动彩虹点滴不需要咏唱时间，且复唱时间缩短",
+      "icon": 213805
+    },
+    {
+      "rowId": 3680,
+      "name": "重锤连击",
+      "description": "可以发动重锤连击",
+      "icon": 218677
+    },
+    {
+      "rowId": 3681,
+      "name": "天星棱光预备",
+      "description": "可以发动天星棱光",
+      "icon": 213806
+    },
+    {
+      "rowId": 3685,
+      "name": "星空构想",
+      "description": "攻击所造成的伤害提高",
+      "icon": 213808
+    },
+    {
+      "rowId": 3686,
+      "name": "坦培拉涂层",
+      "description": "抵消一定伤害",
+      "icon": 213809
+    },
+    {
+      "rowId": 3688,
+      "name": "绘灵幻景",
+      "description": "将星空实体化展开艺术空间",
+      "icon": 218155
+    },
+    {
+      "rowId": 3689,
+      "name": "绘画装置",
+      "description": "受星空的影响，魔法的咏唱时间和复唱时间有所缩短",
+      "icon": 213811
+    },
+    {
+      "rowId": 3690,
+      "name": "减色混合预备",
+      "description": "可以发动减色混合",
+      "icon": 213813
+    },
+    {
+      "rowId": 3691,
+      "name": "色调反转",
+      "description": "1档白色颜料变为黑色颜料",
+      "icon": 213814
+    },
+    {
+      "rowId": 3861,
+      "name": "鹰眼",
+      "description": "可以发动",
+      "icon": 213075
+    },
+    {
+      "rowId": 3862,
+      "name": "共鸣箭预备",
+      "description": "可以发动共鸣箭",
+      "icon": 213076
+    },
+    {
+      "rowId": 3863,
+      "name": "光明神的返场余音预备",
+      "description": "可以发动光明神的返场余音",
+      "icon": 213077
+    },
+    {
+      "rowId": 3864,
+      "name": "超荷预备",
+      "description": "可以发动超荷",
+      "icon": 213022
+    },
+    {
+      "rowId": 3865,
+      "name": "掘地飞轮预备",
+      "description": "可以发动掘地飞轮",
+      "icon": 213023
+    },
+    {
+      "rowId": 3866,
+      "name": "全金属爆发预备",
+      "description": "可以发动全金属爆发",
+      "icon": 213024
+    },
+    {
+      "rowId": 3867,
+      "name": "落幕舞预备",
+      "description": "可以发动落幕舞",
+      "icon": 213727
+    },
+    {
+      "rowId": 3868,
+      "name": "结束动作预备",
+      "description": "可以发动结束动作",
+      "icon": 213728
+    },
+    {
+      "rowId": 3869,
+      "name": "拂晓舞预备",
+      "description": "可以发动拂晓舞",
+      "icon": 213729
+    },
+    {
+      "rowId": 3870,
+      "name": "云砧",
+      "description": "可以发动雷系魔法",
+      "icon": 212660
+    },
+    {
+      "rowId": 3873,
+      "name": "灼热之闪预备",
+      "description": "可以发动灼热之闪",
+      "icon": 212750
+    },
+    {
+      "rowId": 3874,
+      "name": "日光普照预备",
+      "description": "可以发动日光普照",
+      "icon": 212751
+    },
+    {
+      "rowId": 3875,
+      "name": "魔法剑术",
+      "description": "可以发动魔法剑术连击",
+      "icon": 218665
+    },
+    {
+      "rowId": 3876,
+      "name": "荆棘环绕预备",
+      "description": "可以发动荆棘环绕",
+      "icon": 213411
+    },
+    {
+      "rowId": 3877,
+      "name": "显贵冲击预备",
+      "description": "可以发动显贵冲击",
+      "icon": 213412
+    },
+    {
+      "rowId": 3878,
+      "name": "光芒四射预备",
+      "description": "可以发动光芒四射",
+      "icon": 213413
+    },
+    {
+      "rowId": 3879,
+      "name": "闪飒预备",
+      "description": "可以发动闪飒",
+      "icon": 218669
+    },
+    {
+      "rowId": 3880,
+      "name": "医养",
+      "description": "体力会随时间逐渐恢复",
+      "icon": 212639
+    },
+    {
+      "rowId": 3881,
+      "name": "神爱抚预备",
+      "description": "可以发动神爱抚",
+      "icon": 212640
+    },
+    {
+      "rowId": 3882,
+      "name": "埋伏之毒预备",
+      "description": "可以发动埋伏之毒",
+      "icon": 212818
+    },
+    {
+      "rowId": 3887,
+      "name": "太阳神之衡",
+      "description": "攻击所造成的伤害提高",
+      "icon": 213204
+    },
+    {
+      "rowId": 3888,
+      "name": "放浪神之箭",
+      "description": "自身所受的治疗效果提高",
+      "icon": 213206
+    },
+    {
+      "rowId": 3889,
+      "name": "战争神之枪",
+      "description": "攻击所造成的伤害提高",
+      "icon": 213207
+    },
+    {
+      "rowId": 3890,
+      "name": "世界树之干",
+      "description": "减轻所受到的伤害",
+      "icon": 213205
+    },
+    {
+      "rowId": 3891,
+      "name": "河流神之瓶",
+      "description": "体力会随时间逐渐恢复",
+      "icon": 213208
+    },
+    {
+      "rowId": 3892,
+      "name": "建筑神之塔",
+      "description": "抵消一定伤害",
+      "icon": 213209
+    },
+    {
+      "rowId": 3893,
+      "name": "神谕预备",
+      "description": "可以发动神谕",
+      "icon": 213264
+    },
+    {
+      "rowId": 3894,
+      "name": "阳星合相",
+      "description": "体力会随时间逐渐恢复",
+      "icon": 213265
+    },
+    {
+      "rowId": 3895,
+      "name": "太阳星座预备",
+      "description": "可以发动太阳星座",
+      "icon": 213266
+    },
+    {
+      "rowId": 3899,
+      "name": "幸福",
+      "description": "附加此效果的贤者发动魔法命中时，自身体力恢复",
+      "icon": 212975
+    },
+    {
+      "rowId": 4403,
+      "name": "深红强袭预备",
+      "description": "可以发动深红强袭",
+      "icon": 212752
+    }
+  ],
+  "actions": [
+    {
+      "id": 37009,
+      "action": {
+        "status": "ok",
+        "sheetName": "Action",
+        "language": "ChineseSimplified",
+        "rowID": 37009,
+        "fields": {
+          "CanTargetHostile": true,
+          "CanTargetSelf": false,
+          "ClassJob": {
+            "rowID": 24
+          },
+          "ClassJobLevel": 92,
+          "EffectRange": 5,
+          "Name": "闪飒",
+          "Range": 25,
+          "TargetArea": false
+        },
+        "totalFields": 8
+      },
+      "description": {
+        "status": "ok",
+        "sheetName": "ActionTransient",
+        "language": "ChineseSimplified",
+        "rowID": 37009,
+        "fields": {
+          "Description": "对目标及其周围敌人发动无属性范围魔法攻击　威力：640\r\n攻击复数敌人时，对目标之外的敌人威力降低40%\r\n发动条件：闪飒预备状态中"
+        },
+        "totalFields": 1
+      }
+    },
+    {
+      "id": 37012,
+      "action": {
+        "status": "ok",
+        "sheetName": "Action",
+        "language": "ChineseSimplified",
+        "rowID": 37012,
+        "fields": {
+          "CanTargetHostile": true,
+          "CanTargetSelf": false,
+          "ClassJob": {
+            "rowID": 28
+          },
+          "ClassJobLevel": 92,
+          "EffectRange": 5,
+          "Name": "埋伏之毒",
+          "Range": 25,
+          "TargetArea": false
+        },
+        "totalFields": 8
+      },
+      "description": {
+        "status": "ok",
+        "sheetName": "ActionTransient",
+        "language": "ChineseSimplified",
+        "rowID": 37012,
+        "fields": {
+          "Description": "对目标及其周围的敌人附加无属性持续伤害状态\r\n威力：140　持续时间：15秒\r\n发动条件：埋伏之毒预备状态中"
+        },
+        "totalFields": 1
+      }
+    },
+    {
+      "id": 37029,
+      "action": {
+        "status": "ok",
+        "sheetName": "Action",
+        "language": "ChineseSimplified",
+        "rowID": 37029,
+        "fields": {
+          "CanTargetHostile": true,
+          "CanTargetSelf": false,
+          "ClassJob": {
+            "rowID": 33
+          },
+          "ClassJobLevel": 92,
+          "EffectRange": 5,
+          "Name": "神谕",
+          "Range": 25,
+          "TargetArea": false
+        },
+        "totalFields": 8
+      },
+      "description": {
+        "status": "ok",
+        "sheetName": "ActionTransient",
+        "language": "ChineseSimplified",
+        "rowID": 37029,
+        "fields": {
+          "Description": "对目标及其周围的敌人发动无属性范围魔法攻击　威力：860\r\n攻击复数敌人时，对目标之外的敌人威力降低50%\r\n发动条件：神谕预备状态中"
+        },
+        "totalFields": 1
+      }
+    },
+    {
+      "id": 24314,
+      "action": {
+        "status": "ok",
+        "sheetName": "Action",
+        "language": "ChineseSimplified",
+        "rowID": 24314,
+        "fields": {
+          "CanTargetHostile": true,
+          "CanTargetSelf": false,
+          "ClassJob": {
+            "rowID": 0
+          },
+          "ClassJobLevel": 82,
+          "EffectRange": 0,
+          "Name": "均衡注药III",
+          "Range": 25,
+          "TargetArea": false
+        },
+        "totalFields": 8
+      },
+      "description": {
+        "status": "ok",
+        "sheetName": "ActionTransient",
+        "language": "ChineseSimplified",
+        "rowID": 24314,
+        "fields": {
+          "Description": "对目标附加无属性持续伤害状态\r\n威力：　持续时间：30秒\r\n无法与均衡失衡效果共存\r\n追加效果：令带有关心状态的目标恢复体力\r\n恢复力：\r\n发动条件：均衡状态中\r\n\r\n※该技能无法设置到热键栏\r\n　满足发动条件后，注药III变为均衡注药III"
+        },
+        "totalFields": 1
+      }
+    },
+    {
+      "id": 25784,
+      "action": {
+        "status": "ok",
+        "sheetName": "Action",
+        "language": "ChineseSimplified",
+        "rowID": 25784,
+        "fields": {
+          "CanTargetHostile": true,
+          "CanTargetSelf": false,
+          "ClassJob": {
+            "rowID": 0
+          },
+          "ClassJobLevel": 86,
+          "EffectRange": 25,
+          "Name": "爆破箭",
+          "Range": 25,
+          "TargetArea": false
+        },
+        "totalFields": 8
+      },
+      "description": {
+        "status": "ok",
+        "sheetName": "ActionTransient",
+        "language": "ChineseSimplified",
+        "rowID": 25784,
+        "fields": {
+          "Description": "向目标所在方向发出直线范围物理攻击　威力：700\r\n攻击复数敌人时，对目标之外的敌人威力降低50%\r\n发动条件：爆破箭预备状态中\r\n\r\n※该技能无法设置到热键栏\r\n　满足发动条件后，绝峰箭变为爆破箭"
+        },
+        "totalFields": 1
+      }
+    },
+    {
+      "id": 36976,
+      "action": {
+        "status": "ok",
+        "sheetName": "Action",
+        "language": "ChineseSimplified",
+        "rowID": 36976,
+        "fields": {
+          "CanTargetHostile": true,
+          "CanTargetSelf": false,
+          "ClassJob": {
+            "rowID": 23
+          },
+          "ClassJobLevel": 96,
+          "EffectRange": 5,
+          "Name": "共鸣箭",
+          "Range": -1,
+          "TargetArea": false
+        },
+        "totalFields": 8
+      },
+      "description": {
+        "status": "ok",
+        "sheetName": "ActionTransient",
+        "language": "ChineseSimplified",
+        "rowID": 36976,
+        "fields": {
+          "Description": "对目标及其周围敌人发动范围物理攻击　威力：640\r\n攻击复数敌人时，对目标之外的敌人威力降低50%\r\n发动条件：共鸣箭预备状态中"
+        },
+        "totalFields": 1
+      }
+    },
+    {
+      "id": 36977,
+      "action": {
+        "status": "ok",
+        "sheetName": "Action",
+        "language": "ChineseSimplified",
+        "rowID": 36977,
+        "fields": {
+          "CanTargetHostile": true,
+          "CanTargetSelf": false,
+          "ClassJob": {
+            "rowID": 23
+          },
+          "ClassJobLevel": 100,
+          "EffectRange": 5,
+          "Name": "光明神的返场余音",
+          "Range": -1,
+          "TargetArea": false
+        },
+        "totalFields": 8
+      },
+      "description": {
+        "status": "ok",
+        "sheetName": "ActionTransient",
+        "language": "ChineseSimplified",
+        "rowID": 36977,
+        "fields": {
+          "Description": "对目标及其周围敌人发动范围物理攻击\r\n该技能的威力根据自身此前发动光明神的最终乐章时消耗的尾声标识的种类数发生变化\r\n消耗1种尾声标识时威力：700\r\n消耗2种尾声标识时威力：800\r\n消耗3种尾声标识时威力：1100\r\n攻击复数敌人时，对目标之外的敌人威力降低50%\r\n发动条件：光明神的返场余音预备状态中"
+        },
+        "totalFields": 1
+      }
+    },
+    {
+      "id": 36978,
+      "action": {
+        "status": "ok",
+        "sheetName": "Action",
+        "language": "ChineseSimplified",
+        "rowID": 36978,
+        "fields": {
+          "CanTargetHostile": true,
+          "CanTargetSelf": false,
+          "ClassJob": {
+            "rowID": 31
+          },
+          "ClassJobLevel": 68,
+          "EffectRange": 0,
+          "Name": "烈焰弹",
+          "Range": -1,
+          "TargetArea": false
+        },
+        "totalFields": 8
+      },
+      "description": {
+        "status": "ok",
+        "sheetName": "ActionTransient",
+        "language": "ChineseSimplified",
+        "rowID": 36978,
+        "fields": {
+          "Description": "对目标发动物理攻击　威力：\r\n追加效果：的复唱时间缩短15秒\r\n发动条件：过热状态中\r\n该战技有单独计算的复唱时间，发动后其他战技与魔法会进入与该战技相同的复唱时间"
+        },
+        "totalFields": 1
+      }
+    },
+    {
+      "id": 36981,
+      "action": {
+        "status": "ok",
+        "sheetName": "Action",
+        "language": "ChineseSimplified",
+        "rowID": 36981,
+        "fields": {
+          "CanTargetHostile": true,
+          "CanTargetSelf": false,
+          "ClassJob": {
+            "rowID": 0
+          },
+          "ClassJobLevel": 96,
+          "EffectRange": 5,
+          "Name": "掘地飞轮",
+          "Range": -1,
+          "TargetArea": false
+        },
+        "totalFields": 8
+      },
+      "description": {
+        "status": "ok",
+        "sheetName": "ActionTransient",
+        "language": "ChineseSimplified",
+        "rowID": 36981,
+        "fields": {
+          "Description": "对目标及其周围的敌人发动范围物理攻击　威力：660\r\n攻击复数敌人时，对目标之外的敌人威力降低25%\r\n追加效果：获得20点电能\r\n发动条件：掘地飞轮预备状态中\r\n\r\n※该技能无法设置到热键栏\r\n　满足发动条件后，回转飞锯变为掘地飞轮"
+        },
+        "totalFields": 1
+      }
+    },
+    {
+      "id": 36982,
+      "action": {
+        "status": "ok",
+        "sheetName": "Action",
+        "language": "ChineseSimplified",
+        "rowID": 36982,
+        "fields": {
+          "CanTargetHostile": true,
+          "CanTargetSelf": false,
+          "ClassJob": {
+            "rowID": 31
+          },
+          "ClassJobLevel": 100,
+          "EffectRange": 5,
+          "Name": "全金属爆发",
+          "Range": -1,
+          "TargetArea": false
+        },
+        "totalFields": 8
+      },
+      "description": {
+        "status": "ok",
+        "sheetName": "ActionTransient",
+        "language": "ChineseSimplified",
+        "rowID": 36982,
+        "fields": {
+          "Description": "对目标及其周围的敌人发动范围物理攻击　威力：900\r\n攻击复数敌人时，对目标之外的敌人威力降低25%\r\n该技能必定暴击并且直击\r\n受暴击或直击发动率提高效果影响时，攻击造成的伤害提高\r\n整备状态不会对此技能生效，不会被消耗\r\n发动条件：全金属爆发预备状态中"
+        },
+        "totalFields": 1
+      }
+    },
+    {
+      "id": 25792,
+      "action": {
+        "status": "ok",
+        "sheetName": "Action",
+        "language": "ChineseSimplified",
+        "rowID": 25792,
+        "fields": {
+          "CanTargetHostile": true,
+          "CanTargetSelf": false,
+          "ClassJob": {
+            "rowID": 38
+          },
+          "ClassJobLevel": 90,
+          "EffectRange": 25,
+          "Name": "流星舞",
+          "Range": 25,
+          "TargetArea": false
+        },
+        "totalFields": 8
+      },
+      "description": {
+        "status": "ok",
+        "sheetName": "ActionTransient",
+        "language": "ChineseSimplified",
+        "rowID": 25792,
+        "fields": {
+          "Description": "向目标所在方向发出直线范围物理攻击　威力：600\r\n攻击复数敌人时，对目标之外的敌人威力降低75%\r\n该技能必定暴击并且直击\r\n受暴击或直击发动率提高效果影响时，攻击造成的伤害提高\r\n发动条件：流星舞预备状态中"
+        },
+        "totalFields": 1
+      }
+    },
+    {
+      "id": 36985,
+      "action": {
+        "status": "ok",
+        "sheetName": "Action",
+        "language": "ChineseSimplified",
+        "rowID": 36985,
+        "fields": {
+          "CanTargetHostile": true,
+          "CanTargetSelf": false,
+          "ClassJob": {
+            "rowID": 0
+          },
+          "ClassJobLevel": 100,
+          "EffectRange": 5,
+          "Name": "拂晓舞",
+          "Range": -1,
+          "TargetArea": false
+        },
+        "totalFields": 8
+      },
+      "description": {
+        "status": "ok",
+        "sheetName": "ActionTransient",
+        "language": "ChineseSimplified",
+        "rowID": 36985,
+        "fields": {
+          "Description": "对目标及其周围的敌人发动范围物理攻击　威力：1000\r\n攻击复数敌人时，对目标之外的敌人威力降低60%\r\n发动条件：伶俐50点且拂晓舞预备状态中\r\n\r\n※该技能无法设置到热键栏\r\n　满足发动条件后，剑舞变为拂晓舞"
+        },
+        "totalFields": 1
+      }
+    },
+    {
+      "id": 152,
+      "action": {
+        "status": "ok",
+        "sheetName": "Action",
+        "language": "ChineseSimplified",
+        "rowID": 152,
+        "fields": {
+          "CanTargetHostile": true,
+          "CanTargetSelf": false,
+          "ClassJob": {
+            "rowID": 7
+          },
+          "ClassJobLevel": 35,
+          "EffectRange": 0,
+          "Name": "爆炎",
+          "Range": 25,
+          "TargetArea": false
+        },
+        "totalFields": 8
+      },
+      "description": {
+        "status": "ok",
+        "sheetName": "ActionTransient",
+        "language": "ChineseSimplified",
+        "rowID": 152,
+        "fields": {
+          "Description": "对目标发动火属性魔法攻击　威力：290\r\n追加效果：星极火最大档数　持续时间：永久\r\n在处于灵极冰状态时会同时解除该状态"
+        },
+        "totalFields": 1
+      }
+    },
+    {
+      "id": 36986,
+      "action": {
+        "status": "ok",
+        "sheetName": "Action",
+        "language": "ChineseSimplified",
+        "rowID": 36986,
+        "fields": {
+          "CanTargetHostile": true,
+          "CanTargetSelf": false,
+          "ClassJob": {
+            "rowID": 25
+          },
+          "ClassJobLevel": 92,
+          "EffectRange": 0,
+          "Name": "高闪雷",
+          "Range": 25,
+          "TargetArea": false
+        },
+        "totalFields": 8
+      },
+      "description": {
+        "status": "ok",
+        "sheetName": "ActionTransient",
+        "language": "ChineseSimplified",
+        "rowID": 36986,
+        "fields": {
+          "Description": "对目标发动雷属性魔法攻击　威力：150\r\n追加效果：雷属性持续伤害\r\n威力：60　持续时间：30秒\r\n自身对目标附加的雷系魔法持续伤害效果同时只能存在一种\r\n发动条件：云砧状态中\r\n未处于星极火或灵极冰状态时附加其中任意一种状态，以及星极火与灵极冰状态相互转换时可获得云砧\r\n持续时间：永久"
+        },
+        "totalFields": 1
+      }
+    },
+    {
+      "id": 25885,
+      "action": {
+        "status": "ok",
+        "sheetName": "Action",
+        "language": "ChineseSimplified",
+        "rowID": 25885,
+        "fields": {
+          "CanTargetHostile": true,
+          "CanTargetSelf": false,
+          "ClassJob": {
+            "rowID": 0
+          },
+          "ClassJobLevel": 86,
+          "EffectRange": 5,
+          "Name": "深红强袭",
+          "Range": 3,
+          "TargetArea": false
+        },
+        "totalFields": 8
+      },
+      "description": {
+        "status": "ok",
+        "sheetName": "ActionTransient",
+        "language": "ChineseSimplified",
+        "rowID": 25885,
+        "fields": {
+          "Description": "对目标及其周围的敌人发动火属性范围魔法攻击　威力：\r\n攻击复数敌人时，对目标之外的敌人威力降低60%\r\n发动条件：深红强袭预备状态中\r\n\r\n※该技能无法设置到热键栏\r\n　满足发动条件后，深红旋风变为深红强袭"
+        },
+        "totalFields": 1
+      }
+    },
+    {
+      "id": 25836,
+      "action": {
+        "status": "ok",
+        "sheetName": "Action",
+        "language": "ChineseSimplified",
+        "rowID": 25836,
+        "fields": {
+          "CanTargetHostile": true,
+          "CanTargetSelf": false,
+          "ClassJob": {
+            "rowID": 0
+          },
+          "ClassJobLevel": 86,
+          "EffectRange": 5,
+          "Name": "山崩",
+          "Range": 25,
+          "TargetArea": false
+        },
+        "totalFields": 8
+      },
+      "description": {
+        "status": "ok",
+        "sheetName": "ActionTransient",
+        "language": "ChineseSimplified",
+        "rowID": 25836,
+        "fields": {
+          "Description": "对目标及其周围的敌人发动土属性范围魔法攻击　威力：\r\n攻击复数敌人时，对目标之外的敌人威力降低60%\r\n发动条件：山崩预备状态中\r\n\r\n※该技能无法设置到热键栏\r\n　满足发动条件后，星极超流变为山崩"
+        },
+        "totalFields": 1
+      }
+    },
+    {
+      "id": 25837,
+      "action": {
+        "status": "ok",
+        "sheetName": "Action",
+        "language": "ChineseSimplified",
+        "rowID": 25837,
+        "fields": {
+          "CanTargetHostile": true,
+          "CanTargetSelf": false,
+          "ClassJob": {
+            "rowID": 0
+          },
+          "ClassJobLevel": 86,
+          "EffectRange": 5,
+          "Name": "螺旋气流",
+          "Range": 25,
+          "TargetArea": false
+        },
+        "totalFields": 8
+      },
+      "description": {
+        "status": "ok",
+        "sheetName": "ActionTransient",
+        "language": "ChineseSimplified",
+        "rowID": 25837,
+        "fields": {
+          "Description": "对目标及其周围的敌人发动风属性范围魔法攻击　威力：\r\n攻击复数敌人时，对目标之外的敌人威力降低60%\r\n追加效果：以目标为中心产生伤害区域\r\n威力：30　持续时间：15秒\r\n发动条件：螺旋气流预备状态中\r\n该魔法有单独计算的复唱时间，发动后其他战技与魔法会进入与该魔法相同的复唱时间\r\n\r\n※该技能无法设置到热键栏\r\n　满足发动条件后，星极超流变为螺旋气流"
+        },
+        "totalFields": 1
+      }
+    },
+    {
+      "id": 7527,
+      "action": {
+        "status": "ok",
+        "sheetName": "Action",
+        "language": "ChineseSimplified",
+        "rowID": 7527,
+        "fields": {
+          "CanTargetHostile": true,
+          "CanTargetSelf": false,
+          "ClassJob": {
+            "rowID": 0
+          },
+          "ClassJobLevel": 1,
+          "EffectRange": 0,
+          "Name": "魔回刺",
+          "Range": -1,
+          "TargetArea": false
+        },
+        "totalFields": 8
+      },
+      "description": {
+        "status": "ok",
+        "sheetName": "ActionTransient",
+        "language": "ChineseSimplified",
+        "rowID": 7527,
+        "fields": {
+          "Description": "对目标发动无属性魔法攻击　威力：\r\n发动条件：黑魔元、白魔元各20点\r\n\r\n※该技能无法设置到热键栏\r\n　满足发动条件后，回刺变为魔回刺"
+        },
+        "totalFields": 1
+      }
+    },
+    {
+      "id": 11407,
+      "action": {
+        "status": "ok",
+        "sheetName": "Action",
+        "language": "ChineseSimplified",
+        "rowID": 11407,
+        "fields": {
+          "CanTargetHostile": true,
+          "CanTargetSelf": false,
+          "ClassJob": {
+            "rowID": 36
+          },
+          "ClassJobLevel": 1,
+          "EffectRange": 0,
+          "Name": "终极针",
+          "Range": 3,
+          "TargetArea": false
+        },
+        "totalFields": 8
+      },
+      "description": {
+        "status": "ok",
+        "sheetName": "ActionTransient",
+        "language": "ChineseSimplified",
+        "rowID": 11407,
+        "fields": {
+          "Description": "对目标发动无属性物理攻击　威力：2000\r\n发动后自身陷入无法战斗状态\r\n追加效果：意志薄弱\r\n即使进入无法战斗状态也不会解除意志薄弱\r\n持续时间：600秒\r\n发动条件：非意志薄弱状态中"
+        },
+        "totalFields": 1
+      }
+    },
+    {
+      "id": 34678,
+      "action": {
+        "status": "ok",
+        "sheetName": "Action",
+        "language": "ChineseSimplified",
+        "rowID": 34678,
+        "fields": {
+          "CanTargetHostile": true,
+          "CanTargetSelf": false,
+          "ClassJob": {
+            "rowID": 42
+          },
+          "ClassJobLevel": 50,
+          "EffectRange": 5,
+          "Name": "重锤敲章",
+          "Range": 25,
+          "TargetArea": false
+        },
+        "totalFields": 8
+      },
+      "description": {
+        "status": "ok",
+        "sheetName": "ActionTransient",
+        "language": "ChineseSimplified",
+        "rowID": 34678,
+        "fields": {
+          "Description": "对目标及其周围敌人发动无属性范围魔法攻击　威力：\r\n攻击复数敌人时，对目标之外的敌人威力降低70%\r\n该技能必定暴击并且直击\r\n受暴击或直击发动率提高效果影响时，攻击造成的伤害提高\r\n发动条件：重锤连击状态中"
+        },
+        "totalFields": 1
+      }
+    },
+    {
+      "id": 34679,
+      "action": {
+        "status": "ok",
+        "sheetName": "Action",
+        "language": "ChineseSimplified",
+        "rowID": 34679,
+        "fields": {
+          "CanTargetHostile": true,
+          "CanTargetSelf": false,
+          "ClassJob": {
+            "rowID": 0
+          },
+          "ClassJobLevel": 86,
+          "EffectRange": 5,
+          "Name": "重锤掠刷",
+          "Range": 25,
+          "TargetArea": false
+        },
+        "totalFields": 8
+      },
+      "description": {
+        "status": "ok",
+        "sheetName": "ActionTransient",
+        "language": "ChineseSimplified",
+        "rowID": 34679,
+        "fields": {
+          "Description": "对目标及其周围敌人发动无属性范围魔法攻击　威力：\r\n攻击复数敌人时，对目标之外的敌人威力降低70%\r\n该技能必定暴击并且直击\r\n受暴击或直击发动率提高效果影响时，攻击造成的伤害提高\r\n连击条件：重锤敲章\r\n发动条件：重锤连击状态中\r\n\r\n※该技能无法设置到热键栏\r\n　满足发动条件后，重锤敲章变为重锤掠刷"
+        },
+        "totalFields": 1
+      }
+    },
+    {
+      "id": 34680,
+      "action": {
+        "status": "ok",
+        "sheetName": "Action",
+        "language": "ChineseSimplified",
+        "rowID": 34680,
+        "fields": {
+          "CanTargetHostile": true,
+          "CanTargetSelf": false,
+          "ClassJob": {
+            "rowID": 0
+          },
+          "ClassJobLevel": 86,
+          "EffectRange": 5,
+          "Name": "重锤抛光",
+          "Range": 25,
+          "TargetArea": false
+        },
+        "totalFields": 8
+      },
+      "description": {
+        "status": "ok",
+        "sheetName": "ActionTransient",
+        "language": "ChineseSimplified",
+        "rowID": 34680,
+        "fields": {
+          "Description": "对目标及其周围敌人发动无属性范围魔法攻击　威力：\r\n攻击复数敌人时，对目标之外的敌人威力降低70%\r\n该技能必定暴击并且直击\r\n受暴击或直击发动率提高效果影响时，攻击造成的伤害提高\r\n连击条件：重锤掠刷\r\n发动条件：重锤连击状态中\r\n\r\n※该技能无法设置到热键栏\r\n　满足发动条件后，重锤掠刷变为重锤抛光"
+        },
+        "totalFields": 1
+      }
+    },
+    {
+      "id": 34688,
+      "action": {
+        "status": "ok",
+        "sheetName": "Action",
+        "language": "ChineseSimplified",
+        "rowID": 34688,
+        "fields": {
+          "CanTargetHostile": true,
+          "CanTargetSelf": false,
+          "ClassJob": {
+            "rowID": 42
+          },
+          "ClassJobLevel": 92,
+          "EffectRange": 25,
+          "Name": "彩虹点滴",
+          "Range": 25,
+          "TargetArea": false
+        },
+        "totalFields": 8
+      },
+      "description": {
+        "status": "ok",
+        "sheetName": "ActionTransient",
+        "language": "ChineseSimplified",
+        "rowID": 34688,
+        "fields": {
+          "Description": "向目标所在方向发出直线无属性范围魔法攻击　威力：1000\r\n攻击复数敌人时，对第一个之外的敌人威力降低85%\r\n追加效果：白色颜料\r\n最大档数：5档\r\n发动时，若自身处于彩虹点滴效果提高状态，则不需要咏唱时间，同时复唱时间缩短\r\n该魔法有单独计算的复唱时间，发动后其他战技与魔法会进入与该魔法相同的复唱时间"
+        },
+        "totalFields": 1
+      }
+    },
+    {
+      "id": 34681,
+      "action": {
+        "status": "ok",
+        "sheetName": "Action",
+        "language": "ChineseSimplified",
+        "rowID": 34681,
+        "fields": {
+          "CanTargetHostile": true,
+          "CanTargetSelf": false,
+          "ClassJob": {
+            "rowID": 42
+          },
+          "ClassJobLevel": 100,
+          "EffectRange": 5,
+          "Name": "天星棱光",
+          "Range": 25,
+          "TargetArea": false
+        },
+        "totalFields": 8
+      },
+      "description": {
+        "status": "ok",
+        "sheetName": "ActionTransient",
+        "language": "ChineseSimplified",
+        "rowID": 34681,
+        "fields": {
+          "Description": "对目标及其周围敌人发动无属性范围魔法攻击　威力：1100\r\n攻击复数敌人时，对目标之外的敌人威力降低70%\r\n追加效果：恢复目标周围30米以内队员的体力　恢复力：400\r\n发动条件：天星棱光预备状态中"
+        },
+        "totalFields": 1
+      }
+    }
+  ]
+}

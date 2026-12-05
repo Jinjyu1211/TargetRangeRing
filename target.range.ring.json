@@ -4,18 +4,18 @@
     "name": "TargetRangeRing",
     "author": "Jinyu",
     "description": "目标范围圈 - 在目标脚下绘制自动攻击圈、最大攻击圈与自定义距离圈，并显示本地玩家判定点",
-    "version": "0.6.3",
+    "version": "0.6.4",
     "tags": [
       "utility",
       "ui",
       "combat"
     ],
     "apiVersion": 15,
-    "referencePromeVersion": "1.5.9.4",
-    "downloadUrl": "https://github.com/Jinjyu1211/TargetRangeRing/releases/download/v0.6.3/target.range.ring.zip",
+    "referencePromeVersion": "1.5.11.1",
+    "downloadUrl": "https://github.com/Jinjyu1211/TargetRangeRing/releases/download/v0.6.4/target.range.ring.zip",
     "coverUrl": "",
     "sourceRepositoryUrl": "https://github.com/Jinjyu1211/TargetRangeRing",
     "sponsorUrl": "",
-    "sha256": "42962d9c4ce88f8f631127aae6fc79a828a85edf920f664a2180a8750bf66bef"
+    "sha256": "9113937619920c6aa4f62c1a9af4d93e38ab58767dbacbb09e63c19e8f2cbf2a"
   }
 ]
