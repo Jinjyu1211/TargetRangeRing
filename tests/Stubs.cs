@@ -17,6 +17,7 @@ namespace Dalamud.Game.ClientState.Objects.SubKinds {
     public class Player : Dalamud.Game.ClientState.Objects.Types.Battle, IPlayerCharacter { }
 }
 namespace PromeRotation.Spatial.Geometry {
+    public sealed class WorldPolygonGeometry(Vector3[] points) : IGeometryShape { public Vector3 Position => points[0]; }
     public interface IGeometryShape { Vector3 Position { get; } }
     public sealed class CircleGeometry(Vector3 position, float radius) : IGeometryShape { public Vector3 Position { get; } = position; public float Radius { get; } = radius; }
     public sealed class FanGeometry(Vector3 position, float rotation, float radius, float angle) : IGeometryShape {
@@ -49,7 +50,7 @@ namespace ECommons.DalamudServices {
     using Dalamud.Game.ClientState.Objects.SubKinds;
     using Dalamud.Game.ClientState.Conditions;
     public static class Svc {
-        public static object PluginInterface { get; } = new();
+        public static Dalamud.Plugin.Ipc.TestIpc PluginInterface { get; } = new();
         public static State PlayerState { get; } = new(); public static TargetState Targets { get; } = new();
         public static ObjectState Objects { get; } = new(); public static Conditions Condition { get; } = new();
         public static DataService Data { get; } = new(); public static Client ClientState { get; } = new(); public static Logger Log { get; } = new();
@@ -74,8 +75,11 @@ namespace TargetRangeRing {
     public class VfxManager : IDisposable {
         public bool IsReady => true; public bool Initialize() => true;
         public string GetOrRegisterDonut(float inner, float outer) => "donut";
-        public VfxHandle CreateCircle(string path, Vector3 center, float radius, Vector4 color) => new();
-        public void SetColor(VfxHandle handle, Vector4 color) { } public void SetMatrix(VfxHandle handle, Vector3 center, float radius) { } public void Dispose() { }
+        public string PositionPath(int kind) => $"part{kind}";
+        public VfxHandle CreateCircle(string path, Vector3 center, float radius, Vector4 color, bool alpha = false) => new();
+        public bool SetColor(VfxHandle handle, Vector4 color, bool alpha = false) => true;
+        public bool SetMatrix(VfxHandle handle, Vector3 center, float radius, float rotation = 0) => true;
+        public void Dispose() { }
     }
 }
 

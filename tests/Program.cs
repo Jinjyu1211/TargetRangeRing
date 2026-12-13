@@ -18,6 +18,83 @@ var config = new Config();
 var drawer = new TargetRingDrawer(config);
 int checks = 0;
 void Check(bool condition, string message) { if (!condition) throw new Exception(message); checks++; }
+{
+    using var owner = new TargetRingDrawer(new Config());
+    var renderer = new PositionRenderer(owner);
+    var f = new GuideFrame(Vector3.Zero, 0, 6, false, Vector4.One, 0.5f, Vector4.One, true);
+    Check(renderer.Show(RenderBackend.DirectX, f) && manager.Items.Count == 6 &&
+        manager.Items.Values.All(item => item.Renderer == RendererType.DirectX), "DX11 paired guides");
+    int registrations = manager.Adds;
+    renderer.Show(RenderBackend.DirectX, f);
+    Check(manager.Adds == registrations, "Stable DX11 handles");
+    for (int i = 1; i <= 300; i++)
+        renderer.Show(RenderBackend.DirectX, f with { Progress = i / 300f });
+    int fillAdds = manager.Adds - registrations;
+    Check(fillAdds == 200, "Two flanks update only at 100 visible fill levels");
+    Console.WriteLine($"DX11 simulated 300-frame recast: {fillAdds} fill registrations");
+    Span<Vector3> arc = stackalloc Vector3[GuideArc.Steps + 1];
+    foreach (float dir in new[] { 0f, 1.2f, -2.8f, MathF.PI })
+    {
+        GuideArc.Write(arc, dir, 12);
+        for (int i = 0; i < arc.Length; i++)
+        {
+            float angle = dir + (i - 16) * MathF.PI / 64;
+            if (Vector3.Distance(arc[i], new Vector3(MathF.Sin(angle), 0, MathF.Cos(angle)) * 12) > 0.00001f)
+                throw new Exception("Arc projection changed");
+        }
+    }
+    renderer.Show(RenderBackend.DirectX, f with { Rear = true });
+    Check(manager.Items.Count == 3 && manager.Items["TargetRangeRing_Pos_2"].Geometry is FanGeometry rearFan &&
+        rearFan.Radius == 3 && rearFan.Rotation == MathF.PI, "DX11 rear replaces flanks and scales fill");
+    renderer.Show(RenderBackend.VFX, f);
+    Check(manager.Items.Count == 0 && VfxHandle.ActiveCount == 6, "DX11 to VFX cleanup");
+    renderer.Show(RenderBackend.VFX, f with { Rear = true, Progress = 0 });
+    Check(VfxHandle.ActiveCount == 2, "Remove opposite side and empty fill");
+    renderer.Show(RenderBackend.DirectX, f with { Guide = false });
+    Check(VfxHandle.ActiveCount == 0 && manager.Items.Count == 2, "Switch back to DX fill only");
+    renderer.Clear();
+    Check(manager.Items.Count == 0, "Remove persistent hints");
+}
+{
+    var ipc = Svc.PluginInterface;
+    using var client = new PositionClient("sam");
+    client.Update(7, true);
+    Check(ipc.Hints.Current(7, 0).Rear, "Initial rear");
+    ipc.Now = 10;
+    client.UpdatePlan(7, null, false, 3000);
+    var planned = ipc.Hints.Current(7, 2500);
+    Check(planned.Owner == "sam" && !planned.Rear, "Prerequisite replaces rear with flank across GCD");
+    ipc.Now = 2510;
+    client.UpdatePlan(7, true, false);
+    Check(ipc.Hints.Current(7, 2510).Rear, "Current positional takes priority");
+    ipc.Reject = true;
+    client.Update(7, false);
+    ipc.Reject = false;
+    client.Update(8, false);
+    Check(ipc.Hints.Current(8, 2510).Owner == "sam", "New target bypasses failed request cooldown");
+    client.Update(0, null);
+    Check(ipc.Hints.Current(8, 2510) == default && ipc.Hints.LastEvent == "ACR 主动清理", "Explicit clean");
+    client.Update(8, false);
+    Check(ipc.Hints.Current(8, 3000).Owner == "sam" && ipc.Hints.Current(8, 3260) == default, "Brief gap tolerated, stale hint expires");
+}
+{
+    var requests = new PositionHints();
+    Check(!requests.Set("", 1, true, 300, 0) && !requests.Set("a", 0, true, 300, 0)
+        && !requests.Set("a", 1, true, 5001, 0), "Reject invalid positional requests");
+    requests.Set("a", 1, true, 300, 0);
+    requests.Set("b", 1, false, 100, 0);
+    Check(requests.Current(1, 99).Owner == "b" && requests.Current(1, 100).Owner == "a", "Newest live hint wins");
+    requests.Set("b", 1, false, 300, 101);
+    Check(requests.Clean("b") && requests.Current(1, 110).Rear, "Clean is isolated");
+    requests.Set("a", 1, false, 300, 120);
+    Check(!requests.Current(1, 125).Rear && requests.Current(1, 125).Owner == "a", "Replace direction");
+    Check(requests.Current(2, 130) == default && requests.Current(1, 140) == default, "No hint revival after retarget");
+    Check(PositionHints.Matches(-Vector3.UnitZ, 0, true) && !PositionHints.Matches(Vector3.UnitZ, 0, true), "Rear vs front");
+    Check(PositionHints.Matches(Vector3.UnitX, 0, false) && PositionHints.Matches(-Vector3.UnitX, 0, false), "Both flanks");
+    Check(PositionHints.Matches(-Vector3.UnitX, MathF.PI / 2, true) && !PositionHints.Matches(Vector3.Zero, 0, false), "Rotation and center");
+    Check(PositionHints.Progress(2, 0.5f, false) == 0.75f && PositionHints.Progress(2, 0.5f, true) == 0.25f
+        && PositionHints.Progress(0, 0, false) == 0, "GCD progress");
+}
 drawer.Update();
 Check(manager.Items.Count == 1 && manager.Items.ContainsKey(playerId), "Player must render without target or melee job");
 var initial = manager.Items[playerId];
@@ -279,6 +356,12 @@ try
     ConfigStore.Save(ownPath, loaded);
     var cleanJson = File.ReadAllText(ownPath);
     Check(!cleanJson.Contains("Positional") && !cleanJson.Contains("AcrOwner"), "Saved config no longer contains positional fields");
+    Check(!loaded.AcrHintsEnabled, "Old positional options cannot opt into IPC");
+    loaded.AcrHintsEnabled = true;
+    loaded.PositionGood = Vector4.One;
+    ConfigStore.Save(ownPath, loaded);
+    loaded = ConfigStore.Load(ownPath, legacyPath);
+    Check(loaded.AcrHintsEnabled && loaded.PositionGood == Vector4.One, "ACR settings round trip");
     File.WriteAllText(ownPath, "broken");
     bool failed = false; try { ConfigStore.Load(ownPath, legacyPath); } catch (System.Text.Json.JsonException) { failed = true; }
     Check(failed && File.ReadAllText(ownPath) == "broken", "Corrupt config is reported and preserved");

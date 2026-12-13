@@ -9,10 +9,10 @@ using FFXIVClientStructs.FFXIV.Client.System.Resource;
 
 namespace TargetRangeRing;
 
-/// <summary>基于游戏原生 VFX(omen) 引擎的圆环渲染器，移植自 mDraw。</summary>
+/// <summary>绘制原生 VFX 圆环和身位扇区。</summary>
 public unsafe sealed class VfxManager : IDisposable
 {
-    private const string VfxBase = "vfx/omen/eff/mdraw";
+    private const string VfxBase = "vfx/omen/eff/trr";
     public const string CirclePath = VfxBase + "/customCircle.avfx";
 
     private const int ParamBlockSize = 416;
@@ -124,11 +124,26 @@ public unsafe sealed class VfxManager : IDisposable
         }
     }
 
-    /// <summary>按 mDraw 的字节偏移修改 donut 模板，用内/外半径比率控制圆环粗细(完整圆)。</summary>
-    private static byte[] BuildDonutTemplate(byte[] src, float num)
+    /// <summary>为身位外弧、方向点和填充注册独立资源。</summary>
+    internal string? PositionPath(int part)
+    {
+        string path = part switch
+        {
+            0 => "vfx/omen/eff/trr/guide90.avfx",
+            1 => "vfx/omen/eff/trr/marker.avfx",
+            _ => "vfx/omen/eff/trr/fill90.avfx"
+        };
+        if (_registered.Contains(path)) return path;
+        var bytes = part == 1 ? LoadEmbeddedCircle() :
+            BuildDonutTemplate(_donutTemplate ??= LoadEmbeddedDonut(), part == 0 ? 0.955f : 0.001f,
+                (1f - MathF.Cos(MathF.PI / 4)) / 2f);
+        return RegisterResource(path, bytes) ? path : null;
+    }
+
+    private static byte[] BuildDonutTemplate(byte[] src, float num, float sweep = 1f)
     {
         float mid = 0.5f * (1f - num) / (1f + num);
-        byte[] full = BitConverter.GetBytes(1f);          // 完整圆(角度 2π)
+        byte[] full = BitConverter.GetBytes(sweep);
         byte[] ratio = BitConverter.GetBytes(mid);        // 内/外半径比率换算值
         byte[] scale = BitConverter.GetBytes(1f / (0.5f + mid));
         byte[] array = src.ToArray();
@@ -175,7 +190,7 @@ public unsafe sealed class VfxManager : IDisposable
     }
 
     /// <summary>创建圆环 VFX，返回句柄。位置/半径由后续 SetMatrix 控制。</summary>
-    public VfxHandle? CreateCircle(string path, Vector3 center, float radius, Vector4 color)
+    public VfxHandle? CreateCircle(string path, Vector3 center, float radius, Vector4 color, bool useAlpha = false)
     {
         if (_disposed || !IsReady
             || _createVfx == null || _initVfxParam == null
@@ -211,7 +226,7 @@ public unsafe sealed class VfxManager : IDisposable
             _setVfxP2(handle, "1");
 
             var vfx = new VfxHandle(this, handle, pathPtr, paramBlock, matrixPtr);
-            if (!SetColor(vfx, color))
+            if (!SetColor(vfx, color, useAlpha))
             {
                 vfx.Dispose();
                 return null;
@@ -232,14 +247,14 @@ public unsafe sealed class VfxManager : IDisposable
         }
     }
 
-    public bool SetColor(VfxHandle vfx, Vector4 color)
+    public bool SetColor(VfxHandle vfx, Vector4 color, bool useAlpha = false)
     {
         if (vfx.Disposed || vfx.Handle == IntPtr.Zero || _setOmenColor == null) return false;
         if (vfx.LastColor == color) return true;
         try
         {
             // omen 渲染对透明度的处理不同于 ImGui，强制不透明以保证清晰可见
-            _setOmenColor(vfx.Handle, color.X, color.Y, color.Z, 1f);
+            _setOmenColor(vfx.Handle, color.X, color.Y, color.Z, useAlpha ? color.W : 1f);
             vfx.LastColor = color;
             return true;
         }

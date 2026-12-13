@@ -35,6 +35,16 @@ public sealed class Config : IPluginConfiguration
     public bool ShowInCombat { get; set; }
     public bool ShowInInstance { get; set; }
     public bool ForceDisplay { get; set; }
+    public bool AcrHintsEnabled;
+    public int PositionBackend; // 0 follows target rings, 1 ImGui, 2 DX11, 3 VFX
+    public bool PositionGuide = true;
+    public bool PositionFill = true;
+    public bool ReverseFill;
+    public bool HideTrueNorth = true;
+    public float PositionRange = 3f;
+    public Vector4 PositionGood = new(0.15f, 1f, 0.3f, 0.95f);
+    public Vector4 PositionBad = new(1f, 0.15f, 0.12f, 0.95f);
+    public Vector4 PositionProgress = new(0.2f, 1f, 0.5f, 0.25f);
 }
 
 public sealed class JobRingSettings

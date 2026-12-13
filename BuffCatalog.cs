@@ -18,7 +18,6 @@ internal static class BuffCatalog
 {
     // Curated PvE job/role statuses. Detection uses PR StatusHelper;
     // localized labels and availability come from the installed Status sheet.
-    // ID/name verification and exclusions: see BUFF_CONDITIONS.md.
     private static readonly Dictionary<uint, BuffOption[]> ByJob = new()
     {
         [24] = new BuffOption[]

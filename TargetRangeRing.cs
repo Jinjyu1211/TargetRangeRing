@@ -12,13 +12,14 @@ namespace TargetRangeRing;
     id: "target.range.ring",
     name: "TargetRangeRing",
     author: "Jinyu",
-    description: "在当前目标脚下绘制自动攻击圈、最大攻击圈与自定义距离圈，并显示本地玩家判定点",
-    version: "0.6.4")]
+    description: "在当前目标脚下绘制自动攻击圈、最大攻击圈与自定义距离圈，并显示本地玩家判定点与 ACR 目标身位提示",
+    version: "0.6.5")]
 public sealed class TargetRangeRingPlugin : IPromePlugin, IDisposable
 {
     private static readonly string[] BackendLabels = { "ImGui", "DirectX", "VFX" };
     private static readonly RenderBackend[] BackendValues = { RenderBackend.ImGui, RenderBackend.DirectX, RenderBackend.VFX };
     private TargetRingDrawer? _drawer;
+    private PositionService? _positions;
     private Config? _config;
     private bool _disposed;
     private string _configPath = "";
@@ -49,6 +50,8 @@ public sealed class TargetRangeRingPlugin : IPromePlugin, IDisposable
             Svc.Log.Error(ex, "[TargetRangeRing] Buff 名称读取失败，使用已核验的内置名称");
         }
         _drawer = new TargetRingDrawer(_config);
+        try { _positions = new PositionService(_config, _drawer); }
+        catch (Exception ex) { Svc.Log.Error(ex, "[TargetRangeRing] 身位 IPC 注册失败"); }
         Svc.Framework.Update += OnUpdate;
         Svc.Log.Information("[TargetRangeRing] 初始化成功");
     }
@@ -79,6 +82,12 @@ public sealed class TargetRangeRingPlugin : IPromePlugin, IDisposable
             ImGui.EndTabItem();
         }
 
+        if (ImGui.BeginTabItem("ACR 身位"))
+        {
+            if (_positions == null) ImGui.TextDisabled("接口注册失败，请检查日志");
+            else if (_positions.Settings()) SaveConfig();
+            ImGui.EndTabItem();
+        }
         ImGui.EndTabBar();
     }
 
@@ -437,6 +446,8 @@ public sealed class TargetRangeRingPlugin : IPromePlugin, IDisposable
         _disposed = true;
 
         Svc.Framework.Update -= OnUpdate;
+        _positions?.Dispose();
+        _positions = null;
         _drawer?.Dispose();
         _drawer = null;
 
@@ -446,6 +457,7 @@ public sealed class TargetRangeRingPlugin : IPromePlugin, IDisposable
     private void OnUpdate(IFramework framework)
     {
         _drawer?.Update();
+        _positions?.Update();
     }
 
     private void SaveConfig()

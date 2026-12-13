@@ -261,7 +261,7 @@ internal sealed class TargetRingDrawer : IDisposable
         }
     }
 
-    private static bool ShouldDisplay(Config config) =>
+    internal static bool ShouldDisplay(Config config) =>
         config.ForceDisplay ||
         ((!config.ShowInCombat || Svc.Condition[ConditionFlag.InCombat]) &&
          (!config.ShowInInstance || Svc.Condition[ConditionFlag.BoundByDuty]));
@@ -321,6 +321,12 @@ internal sealed class TargetRingDrawer : IDisposable
         current?.Dispose();
         path = newPath;
         return _vfx.CreateCircle(newPath, center, outer, color);
+    }
+
+    internal VfxManager? PositionVfx()
+    {
+        EnsureVfxReady();
+        return _vfx;
     }
 
     private void EnsureVfxReady()
